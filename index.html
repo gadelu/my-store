@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متجري الرقمي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #111118;
+    --bg-card: #16161f;
+    --bg-card-hover: #1e1e2a;
+    --accent: #6c63ff;
+    --accent-2: #ff6584;
+    --accent-3: #43e97b;
+    --text-primary: #f0f0ff;
+    --text-secondary: #9090b0;
+    --text-muted: #505070;
+    --border: #2a2a3a;
+    --border-glow: rgba(108,99,255,0.3);
+    --success: #43e97b;
+    --warning: #ffd166;
+    --gradient-1: linear-gradient(135deg, #6c63ff, #ff6584);
+    --gradient-2: linear-gradient(135deg, #43e97b, #38f9d7);
+    --shadow-card: 0 8px 40px rgba(0,0,0,0.4);
+    --shadow-glow: 0 0 30px rgba(108,99,255,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: 
+      radial-gradient(ellipse at 20% 20%, rgba(108,99,255,0.07) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(255,101,132,0.05) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(67,233,123,0.03) 0%, transparent 60%);
+    animation: bgShift 20s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes bgShift {
+    0% { transform: translate(0,0) rotate(0deg); }
+    100% { transform: translate(2%,2%) rotate(5deg); }
+  }
+
+  /* Grid dots overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(rgba(108,99,255,0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  header {
+    padding: 28px 0 20px;
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,15,0.85);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-icon {
+    width: 42px;
+    height: 42px;
+    background: var(--gradient-1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 0 20px rgba(108,99,255,0.4);
+  }
+
+  .logo-text {
+    font-size: 22px;
+    font-weight: 900;
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
+  }
+
+  .header-badge {
+    background: rgba(108,99,255,0.15);
+    border: 1px solid rgba(108,99,255,0.3);
+    color: #a09cff;
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 70px 0 50px;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: rgba(67,233,123,0.1);
+    border: 1px solid rgba(67,233,123,0.25);
+    color: var(--accent-3);
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 22px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 6vw, 58px);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 18px;
+    animation: fadeDown 0.6s ease 0.1s both;
+  }
+
+  .hero h1 span {
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    color: var(--text-secondary);
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 520px;
+    margin: 0 auto 36px;
+    animation: fadeDown 0.6s ease 0.2s both;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    padding: 10px 24px;
+    border-radius: 50px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .tab-btn:hover {
+    border-color: var(--accent);
+    color: var(--text-primary);
+  }
+
+  .tab-btn.active {
+    background: var(--gradient-1);
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 4px 20px rgba(108,99,255,0.4);
+  }
+
+  /* SECTIONS */
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.4s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* === SECTION 1: PRODUCT BUILDER === */
+  .builder-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: start;
+  }
+
+  @media (max-width: 768px) {
+    .builder-grid { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: var(--shadow-card);
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .card:hover {
+    border-color: var(--border-glow);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-title::before {
+    content: '';
+    width: 4px;
+    height: 18px;
+    background: var(--gradient-1);
+    border-radius: 2px;
+    display: inline-block;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  input, textarea, select {
+    width: 100%;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(108,99,255,0.15);
+  }
+
+  input::placeholder, textarea::placeholder { color: var(--text-muted); }
+
+  textarea { resize: vertical; min-height: 90px; }
+
+  select option { background: var(--bg-card); }
+
+  .price-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  /* PREVIEW CARD */
+  .preview-wrap { position: sticky; top: 100px; }
+
+  .product-preview {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+
+  .preview-thumb {
+    height: 180px;
+    background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .preview-thumb::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-1);
+    opacity: 0.15;
+  }
+
+  .preview-thumb-emoji { position: relative; z-index: 1; }
+
+  .preview-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    background: rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(8px);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .preview-body { padding: 24px; }
+
+  .preview-name {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    min-height: 28px;
+  }
+
+  .preview-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 20px;
+    min-height: 40px;
+  }
+
+  .preview-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+    margin-top: 4px;
+  }
+
+  .preview-price {
+    font-size: 26px;
+    font-weight: 900;
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .preview-price-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .btn-buy {
+    background: var(--gradient-1);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(108,99,255,0.35);
+  }
+
+  .btn-buy:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(108,99,255,0.5);
+  }
+
+  /* === SECTION 2: PAYMENT GENERATOR === */
+  .payment-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: start;
+  }
+
+  @media (max-width: 768px) {
+    .payment-grid { grid-template-columns: 1fr; }
+  }
+
+  .instapay-preview {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: var(--shadow-card);
+    text-align: center;
+    position: sticky;
+    top: 100px;
+  }
+
+  .instapay-logo-wrap {
+    margin-bottom: 24px;
+  }
+
+  .instapay-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #1a73e8, #0d47a1);
+    padding: 14px 28px;
+    border-radius: 16px;
+    font-size: 22px;
+    font-weight: 900;
+    color: white;
+    letter-spacing: 1px;
+    box-shadow: 0 6px 25px rgba(26,115,232,0.4);
+  }
+
+  .instapay-logo span { font-size: 28px; }
+
+  .payment-amount-display {
+    font-size: 50px;
+    font-weight: 900;
+    margin: 20px 0 6px;
+    background: var(--gradient-2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    min-height: 60px;
+    transition: all 0.3s;
+  }
+
+  .payment-currency {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+  }
+
+  .payment-to {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    text-align: right;
+  }
+
+  .payment-to-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .payment-to-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    min-height: 26px;
+  }
+
+  .payment-note-display {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 20px;
+    margin-bottom: 24px;
+    text-align: right;
+    font-size: 14px;
+    color: var(--text-secondary);
+    min-height: 50px;
+    line-height: 1.5;
+  }
+
+  .payment-link {
+    background: rgba(26,115,232,0.1);
+    border: 1px solid rgba(26,115,232,0.25);
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 12px;
+    color: #6fb3ff;
+    word-break: break-all;
+    text-align: left;
+    direction: ltr;
+    margin-bottom: 16px;
+    font-family: monospace;
+    min-height: 50px;
+    transition: all 0.3s;
+  }
+
+  .btn-copy {
+    width: 100%;
+    background: linear-gradient(135deg, #1a73e8, #0d47a1);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(26,115,232,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-copy:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(26,115,232,0.5); }
+  .btn-copy.copied { background: linear-gradient(135deg, #43e97b, #38f9d7); color: #000; }
+
+  .btn-whatsapp {
+    width: 100%;
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-whatsapp:hover { transform: translateY(-2px); }
+
+  /* === SECTION 3: PRODUCTS LIST === */
+  .products-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .products-header h2 {
+    font-size: 24px;
+    font-weight: 800;
+  }
+
+  .btn-add {
+    background: var(--gradient-1);
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(108,99,255,0.35);
+    transition: all 0.2s;
+  }
+
+  .btn-add:hover { transform: translateY(-2px); }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .product-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: pointer;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .product-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(108,99,255,0.2);
+  }
+
+  .product-card-thumb {
+    height: 140px;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    position: relative;
+  }
+
+  .product-card-thumb::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-1);
+    opacity: 0.1;
+  }
+
+  .product-card-body { padding: 20px; }
+
+  .product-card-type {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .product-card-name {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .product-card-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 16px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .product-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .product-card-price {
+    font-size: 22px;
+    font-weight: 900;
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .btn-pay-now {
+    background: rgba(108,99,255,0.15);
+    border: 1px solid rgba(108,99,255,0.3);
+    color: #a09cff;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-pay-now:hover {
+    background: var(--accent);
+    color: white;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 70px 30px;
+    color: var(--text-muted);
+  }
+
+  .empty-state .emoji { font-size: 56px; margin-bottom: 16px; }
+  .empty-state h3 { font-size: 20px; font-weight: 700; color: var(--text-secondary); margin-bottom: 8px; }
+
+  /* CARD ACTION BUTTONS */
+  .product-card { position: relative; }
+
+  .card-actions {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    gap: 6px;
+    z-index: 3;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: all 0.2s ease;
+  }
+
+  .product-card:hover .card-actions { opacity: 1; transform: translateY(0); }
+
+  .card-action-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    backdrop-filter: blur(8px);
+  }
+
+  .card-action-btn.edit {
+    background: rgba(108,99,255,0.85);
+    color: white;
+  }
+
+  .card-action-btn.edit:hover { background: var(--accent); transform: scale(1.1); }
+
+  .card-action-btn.delete {
+    background: rgba(255,80,80,0.8);
+    color: white;
+  }
+
+  .card-action-btn.delete:hover { background: #ff3030; transform: scale(1.1); }
+
+  /* EDIT MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(6px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .modal {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    width: 100%;
+    max-width: 580px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+    transform: translateY(20px) scale(0.97);
+    transition: transform 0.3s cubic-bezier(.34,1.2,.64,1);
+  }
+
+  .modal-overlay.open .modal {
+    transform: translateY(0) scale(1);
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 28px 0;
+    margin-bottom: 20px;
+  }
+
+  .modal-title {
+    font-size: 20px;
+    font-weight: 800;
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .modal-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .modal-close:hover { border-color: var(--accent-2); color: var(--accent-2); }
+
+  .modal-body { padding: 0 28px 28px; }
+
+  .modal-img-preview {
+    width: 100%;
+    height: 160px;
+    border-radius: 14px;
+    object-fit: cover;
+    display: none;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .modal-img-preview.visible { display: block; }
+
+  .modal-footer {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .btn-save-edit {
+    flex: 1;
+    background: var(--gradient-1);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(108,99,255,0.3);
+  }
+
+  .btn-save-edit:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(108,99,255,0.5); }
+
+  .btn-cancel-edit {
+    padding: 14px 22px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-cancel-edit:hover { border-color: var(--accent); color: var(--text-primary); }
+
+  /* CONFIRM DELETE DIALOG */
+  .confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(4px);
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+
+  .confirm-overlay.open { opacity: 1; pointer-events: all; }
+
+  .confirm-box {
+    background: var(--bg-card);
+    border: 1px solid rgba(255,80,80,0.3);
+    border-radius: 20px;
+    padding: 32px;
+    max-width: 380px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 16px 60px rgba(0,0,0,0.5);
+    transform: scale(0.95);
+    transition: transform 0.25s cubic-bezier(.34,1.2,.64,1);
+  }
+
+  .confirm-overlay.open .confirm-box { transform: scale(1); }
+
+  .confirm-icon { font-size: 48px; margin-bottom: 14px; }
+  .confirm-title { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+  .confirm-desc { font-size: 14px; color: var(--text-secondary); margin-bottom: 24px; line-height: 1.6; }
+
+  .confirm-btns { display: flex; gap: 10px; }
+
+  .btn-confirm-delete {
+    flex: 1;
+    background: linear-gradient(135deg, #ff4444, #cc0000);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-confirm-delete:hover { transform: translateY(-1px); }
+
+  .btn-confirm-cancel {
+    flex: 1;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    padding: 12px;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-confirm-cancel:hover { border-color: var(--accent); color: var(--text-primary); }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--bg-card);
+    border: 1px solid var(--accent);
+    color: var(--text-primary);
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    z-index: 9999;
+    transition: transform 0.3s cubic-bezier(.34,1.56,.64,1);
+    white-space: nowrap;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  @media (max-width: 600px) {
+    .stats-bar { grid-template-columns: 1fr; }
+  }
+
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 24px;
+    text-align: center;
+  }
+
+  .stat-value {
+    font-size: 30px;
+    font-weight: 900;
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* IMAGE UPLOAD */
+  .img-upload-area {
+    border: 2px dashed var(--border);
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    background: var(--bg-secondary);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .img-upload-area:hover, .img-upload-area.dragover {
+    border-color: var(--accent);
+    background: rgba(108,99,255,0.06);
+    box-shadow: 0 0 0 4px rgba(108,99,255,0.08);
+  }
+
+  .img-upload-area.has-image {
+    border-style: solid;
+    border-color: rgba(108,99,255,0.4);
+    padding: 0;
+  }
+
+  .img-upload-area input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    background: none;
+  }
+
+  .img-upload-placeholder {
+    pointer-events: none;
+  }
+
+  .img-upload-icon {
+    font-size: 36px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .img-upload-text {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .img-upload-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .img-preview-thumb {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 14px;
+    display: block;
+  }
+
+  .img-remove-btn {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(0,0,0,0.7);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: white;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    transition: background 0.2s;
+  }
+
+  .img-remove-btn:hover { background: rgba(255,80,80,0.8); }
+  .img-upload-area.has-image .img-remove-btn { display: flex; }
+
+  .img-url-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    cursor: pointer;
+    width: fit-content;
+  }
+
+  .img-url-toggle:hover { color: var(--accent); }
+
+  .img-url-input {
+    margin-top: 8px;
+    display: none;
+  }
+
+  .img-url-input.visible { display: block; }
+
+  /* TYPE ICONS */
+  .type-icons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+
+  .type-icon-btn {
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .type-icon-btn:hover, .type-icon-btn.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(108,99,255,0.1);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-primary); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    margin-top: 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">⚡</div>
+        <span class="logo-text">متجري الرقمي</span>
+      </div>
+      <span class="header-badge">🇪🇬 يدعم InstaPay</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <section class="hero">
+    <div class="hero-tag">✨ أداة مجانية للمدونين والمبدعين</div>
+    <h1>بيع <span>منتجاتك الرقمية</span><br>بضغطة زر</h1>
+    <p>أنشئ صفحة منتج احترافية وابعث رابط الدفع عبر InstaPay فوراً لعملائك</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('builder')">🎨 بناء المنتج</button>
+      <button class="tab-btn" onclick="switchTab('payment')">💳 رابط الدفع</button>
+      <button class="tab-btn" onclick="switchTab('products')">📦 منتجاتي</button>
+    </div>
+  </section>
+
+  <!-- SECTION 1: BUILDER -->
+  <section id="builder" class="section active">
+    <div class="builder-grid">
+      <div>
+        <div class="card">
+          <div class="card-title">تفاصيل المنتج</div>
+
+          <div class="form-group">
+            <label>صورة المنتج</label>
+            <div class="img-upload-area" id="img-upload-area" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+              <input type="file" id="img-file-input" accept="image/*" onchange="handleFileInput(event)">
+              <div class="img-upload-placeholder" id="img-placeholder">
+                <span class="img-upload-icon">🖼️</span>
+                <div class="img-upload-text">اسحب الصورة هنا أو انقر للاختيار</div>
+                <div class="img-upload-sub">PNG, JPG, WEBP — حجم أقصى 5MB</div>
+              </div>
+              <img id="img-preview-thumb" class="img-preview-thumb" style="display:none" alt="صورة المنتج">
+              <button class="img-remove-btn" onclick="removeImage(event)" title="حذف الصورة">✕</button>
+            </div>
+            <div class="img-url-toggle" onclick="toggleUrlInput()">🔗 أو أدخل رابط صورة مباشرة</div>
+            <div class="img-url-input" id="img-url-input">
+              <input type="url" id="prod-img-url" placeholder="https://example.com/image.jpg" oninput="handleUrlInput()">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>اسم المنتج</label>
+            <input type="text" id="prod-name" placeholder="مثال: كورس تصميم الجرافيك" oninput="updatePreview()">
+          </div>
+
+          <div class="form-group">
+            <label>وصف المنتج</label>
+            <textarea id="prod-desc" placeholder="اكتب وصفاً جذاباً لمنتجك..." oninput="updatePreview()"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>نوع المنتج</label>
+            <div class="type-icons">
+              <button class="type-icon-btn active" onclick="setType(this,'📘','كورس')" data-emoji="📘">📘 كورس</button>
+              <button class="type-icon-btn" onclick="setType(this,'📄','ملف PDF')" data-emoji="📄">📄 PDF</button>
+              <button class="type-icon-btn" onclick="setType(this,'🎵','صوتيات')" data-emoji="🎵">🎵 صوت</button>
+              <button class="type-icon-btn" onclick="setType(this,'🎨','تصميم')" data-emoji="🎨">🎨 تصميم</button>
+              <button class="type-icon-btn" onclick="setType(this,'💻','برمجة')" data-emoji="💻">💻 برمجة</button>
+              <button class="type-icon-btn" onclick="setType(this,'📸','صور')" data-emoji="📸">📸 صور</button>
+            </div>
+          </div>
+
+          <div class="price-row">
+            <div class="form-group">
+              <label>السعر (جنيه)</label>
+              <input type="number" id="prod-price" placeholder="199" min="0" oninput="updatePreview()">
+            </div>
+            <div class="form-group">
+              <label>السعر الأصلي (اختياري)</label>
+              <input type="number" id="prod-original" placeholder="299" min="0" oninput="updatePreview()">
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:20px">
+          <div class="card-title">إعدادات InstaPay</div>
+          <div class="form-group">
+            <label>رقم المحفظة / الهاتف</label>
+            <input type="text" id="prod-instapay" placeholder="01XXXXXXXXX" oninput="updatePreview()">
+          </div>
+          <button class="btn-buy" style="width:100%; margin-top:4px" onclick="saveProduct()">💾 حفظ المنتج</button>
+        </div>
+      </div>
+
+      <!-- LIVE PREVIEW -->
+      <div class="preview-wrap">
+        <div class="card-title" style="margin-bottom:16px">👁️ معاينة حية</div>
+        <div class="product-preview">
+          <div class="preview-thumb" id="prev-thumb">
+            <img id="prev-img" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;border-radius:0;" alt="">
+            <span class="preview-thumb-emoji" id="prev-emoji">📘</span>
+            <span class="preview-badge" id="prev-type">كورس</span>
+          </div>
+          <div class="preview-body">
+            <div class="preview-name" id="prev-name">اسم المنتج يظهر هنا</div>
+            <div class="preview-desc" id="prev-desc">وصف المنتج سيظهر هنا بمجرد الكتابة...</div>
+            <div class="preview-footer">
+              <div>
+                <div class="preview-price" id="prev-price">0 ج</div>
+                <div class="preview-price-label" id="prev-original"></div>
+              </div>
+              <button class="btn-buy" onclick="goToPayment()">ادفع الآن →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: PAYMENT -->
+  <section id="payment" class="section">
+    <div class="payment-grid">
+      <div class="card">
+        <div class="card-title">تفاصيل الدفع</div>
+
+        <div class="form-group">
+          <label>رقم محفظة InstaPay</label>
+          <input type="text" id="pay-phone" placeholder="01XXXXXXXXX" oninput="updatePayment()">
+        </div>
+
+        <div class="form-group">
+          <label>المبلغ (جنيه مصري)</label>
+          <input type="number" id="pay-amount" placeholder="199" min="1" oninput="updatePayment()">
+        </div>
+
+        <div class="form-group">
+          <label>اسم المستلم / المنتج</label>
+          <input type="text" id="pay-name" placeholder="مثال: أحمد محمد - كورس التصميم" oninput="updatePayment()">
+        </div>
+
+        <div class="form-group">
+          <label>ملاحظة للعميل (اختياري)</label>
+          <textarea id="pay-note" placeholder="مثال: بعد الدفع أرسل لقطة شاشة على واتساب..." oninput="updatePayment()"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>رسالة واتساب للعميل</label>
+          <textarea id="pay-whatsapp" placeholder="01XXXXXXXXX" rows="2" oninput="updatePayment()"></textarea>
+          <small style="color:var(--text-muted);font-size:12px">رقم واتساب لإرسال الرابط للعميل</small>
+        </div>
+      </div>
+
+      <div>
+        <div class="instapay-preview">
+          <div class="instapay-logo-wrap">
+            <div class="instapay-logo">
+              <span>💳</span> InstaPay
+            </div>
+          </div>
+
+          <div class="payment-amount-display" id="pay-display-amount">0</div>
+          <div class="payment-currency">جنيه مصري 🇪🇬</div>
+
+          <div class="payment-to">
+            <div class="payment-to-label">الدفع إلى</div>
+            <div class="payment-to-value" id="pay-display-name">—</div>
+          </div>
+
+          <div class="payment-note-display" id="pay-display-note">لا توجد ملاحظة</div>
+
+          <div class="payment-link" id="pay-display-link">أدخل البيانات لتوليد الرابط...</div>
+
+          <button class="btn-copy" id="copy-btn" onclick="copyLink()">
+            📋 نسخ رابط الدفع
+          </button>
+
+          <button class="btn-whatsapp" onclick="sendWhatsapp()">
+            💬 إرسال عبر واتساب
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: PRODUCTS -->
+  <section id="products" class="section">
+    <div class="stats-bar" id="stats-bar">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-count">0</div>
+        <div class="stat-label">منتج محفوظ</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-avg">0</div>
+        <div class="stat-label">متوسط السعر</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-max">0</div>
+        <div class="stat-label">أعلى سعر</div>
+      </div>
+    </div>
+
+    <div class="products-header">
+      <h2>منتجاتي المحفوظة</h2>
+      <button class="btn-add" onclick="switchTab('builder')">+ إضافة منتج</button>
+    </div>
+
+    <div class="products-grid" id="products-grid">
+      <div class="empty-state" id="empty-state" style="grid-column:1/-1">
+        <div class="emoji">📦</div>
+        <h3>لا توجد منتجات بعد</h3>
+        <p>ابدأ بإضافة منتجك الأول من تبويب "بناء المنتج"</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <p>صُنع بـ ❤️ للمدونين المصريين · يدعم <a href="#">InstaPay</a></p>
+</footer>
+
+<!-- EDIT MODAL -->
+<div class="modal-overlay" id="edit-modal-overlay" onclick="closeEditModal(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">✏️ تعديل المنتج</div>
+      <button class="modal-close" onclick="closeEditModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <img id="modal-img-preview" class="modal-img-preview" alt="">
+
+      <div class="form-group">
+        <label>صورة المنتج</label>
+        <div class="img-upload-area" id="modal-img-area" ondragover="handleDragOver2(event)" ondragleave="handleDragLeave2(event)" ondrop="handleDrop2(event)" style="margin-bottom:8px">
+          <input type="file" id="modal-img-file" accept="image/*" onchange="handleModalFileInput(event)">
+          <div class="img-upload-placeholder" id="modal-img-placeholder">
+            <span class="img-upload-icon">🖼️</span>
+            <div class="img-upload-text">اسحب صورة جديدة أو انقر للاختيار</div>
+            <div class="img-upload-sub">PNG, JPG, WEBP — حجم أقصى 5MB</div>
+          </div>
+          <img id="modal-img-thumb" class="img-preview-thumb" style="display:none" alt="">
+          <button class="img-remove-btn" id="modal-remove-btn" onclick="removeModalImage(event)">✕</button>
+        </div>
+        <div class="img-url-toggle" onclick="toggleModalUrlInput()">🔗 أو أدخل رابط صورة</div>
+        <div class="img-url-input" id="modal-img-url-wrap">
+          <input type="url" id="modal-img-url" placeholder="https://example.com/image.jpg" oninput="handleModalUrlInput()">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>اسم المنتج</label>
+        <input type="text" id="edit-name" placeholder="اسم المنتج">
+      </div>
+
+      <div class="form-group">
+        <label>وصف المنتج</label>
+        <textarea id="edit-desc" placeholder="وصف المنتج..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>نوع المنتج</label>
+        <div class="type-icons" id="modal-type-icons">
+          <button class="type-icon-btn" onclick="setModalType(this,'📘','كورس')">📘 كورس</button>
+          <button class="type-icon-btn" onclick="setModalType(this,'📄','ملف PDF')">📄 PDF</button>
+          <button class="type-icon-btn" onclick="setModalType(this,'🎵','صوتيات')">🎵 صوت</button>
+          <button class="type-icon-btn" onclick="setModalType(this,'🎨','تصميم')">🎨 تصميم</button>
+          <button class="type-icon-btn" onclick="setModalType(this,'💻','برمجة')">💻 برمجة</button>
+          <button class="type-icon-btn" onclick="setModalType(this,'📸','صور')">📸 صور</button>
+        </div>
+      </div>
+
+      <div class="price-row">
+        <div class="form-group">
+          <label>السعر (جنيه)</label>
+          <input type="number" id="edit-price" min="0">
+        </div>
+        <div class="form-group">
+          <label>السعر الأصلي (اختياري)</label>
+          <input type="number" id="edit-original" min="0">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>رقم محفظة InstaPay</label>
+        <input type="text" id="edit-phone" placeholder="01XXXXXXXXX">
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-save-edit" onclick="saveEdit()">💾 حفظ التعديلات</button>
+        <button class="btn-cancel-edit" onclick="closeEditModal()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM DELETE -->
+<div class="confirm-overlay" id="confirm-overlay" onclick="closeConfirm(event)">
+  <div class="confirm-box">
+    <div class="confirm-icon">🗑️</div>
+    <div class="confirm-title">حذف المنتج</div>
+    <div class="confirm-desc">هل أنت متأكد من حذف هذا المنتج؟<br>لا يمكن التراجع عن هذا الإجراء.</div>
+    <div class="confirm-btns">
+      <button class="btn-confirm-delete" onclick="confirmDelete()">نعم، احذف</button>
+      <button class="btn-confirm-cancel" onclick="closeConfirm()">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  let currentEmoji = '📘';
+  let currentType = 'كورس';
+  let currentImageDataUrl = null;
+  let products = JSON.parse(localStorage.getItem('digi_products') || '[]');
+
+  // ===== TAB SWITCHING =====
+  function switchTab(tab) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tab).classList.add('active');
+    document.querySelectorAll('.tab-btn')[['builder','payment','products'].indexOf(tab)].classList.add('active');
+    if (tab === 'products') renderProducts();
+  }
+
+  // ===== PRODUCT TYPE =====
+  function setType(btn, emoji, type) {
+    document.querySelectorAll('.type-icon-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentEmoji = emoji;
+    currentType = type;
+    updatePreview();
+  }
+
+  // ===== IMAGE UPLOAD =====
+  function handleDragOver(e) {
+    e.preventDefault();
+    document.getElementById('img-upload-area').classList.add('dragover');
+  }
+
+  function handleDragLeave(e) {
+    document.getElementById('img-upload-area').classList.remove('dragover');
+  }
+
+  function handleDrop(e) {
+    e.preventDefault();
+    document.getElementById('img-upload-area').classList.remove('dragover');
+    const file = e.dataTransfer.files[0];
+    if (file && file.type.startsWith('image/')) loadImageFile(file);
+    else showToast('⚠️ يرجى اختيار ملف صورة صالح');
+  }
+
+  function handleFileInput(e) {
+    const file = e.target.files[0];
+    if (file) loadImageFile(file);
+  }
+
+  function loadImageFile(file) {
+    if (file.size > 5 * 1024 * 1024) { showToast('⚠️ الصورة أكبر من 5MB'); return; }
+    const reader = new FileReader();
+    reader.onload = (e) => setImagePreview(e.target.result);
+    reader.readAsDataURL(file);
+  }
+
+  function handleUrlInput() {
+    const url = document.getElementById('prod-img-url').value.trim();
+    if (url) setImagePreview(url);
+    else clearImagePreview();
+  }
+
+  function setImagePreview(src) {
+    currentImageDataUrl = src;
+    // Thumb in upload area
+    const thumb = document.getElementById('img-preview-thumb');
+    thumb.src = src;
+    thumb.style.display = 'block';
+    document.getElementById('img-placeholder').style.display = 'none';
+    document.getElementById('img-upload-area').classList.add('has-image');
+    // Preview card
+    const prevImg = document.getElementById('prev-img');
+    prevImg.src = src;
+    prevImg.style.display = 'block';
+    document.getElementById('prev-emoji').style.display = 'none';
+    updatePreview();
+  }
+
+  function clearImagePreview() {
+    currentImageDataUrl = null;
+    document.getElementById('img-preview-thumb').style.display = 'none';
+    document.getElementById('img-placeholder').style.display = 'block';
+    document.getElementById('img-upload-area').classList.remove('has-image');
+    document.getElementById('img-file-input').value = '';
+    const prevImg = document.getElementById('prev-img');
+    prevImg.src = '';
+    prevImg.style.display = 'none';
+    document.getElementById('prev-emoji').style.display = 'block';
+  }
+
+  function removeImage(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    clearImagePreview();
+    document.getElementById('prod-img-url').value = '';
+    document.getElementById('img-url-input').classList.remove('visible');
+    showToast('🗑️ تم حذف الصورة');
+  }
+
+  function toggleUrlInput() {
+    document.getElementById('img-url-input').classList.toggle('visible');
+  }
+
+  // ===== LIVE PREVIEW =====
+  function updatePreview() {
+    const name = document.getElementById('prod-name').value || 'اسم المنتج يظهر هنا';
+    const desc = document.getElementById('prod-desc').value || 'وصف المنتج سيظهر هنا بمجرد الكتابة...';
+    const price = document.getElementById('prod-price').value || '0';
+    const orig = document.getElementById('prod-original').value;
+
+    document.getElementById('prev-name').textContent = name;
+    document.getElementById('prev-desc').textContent = desc;
+    document.getElementById('prev-price').textContent = Number(price).toLocaleString('ar-EG') + ' ج';
+    document.getElementById('prev-emoji').textContent = currentEmoji;
+    document.getElementById('prev-type').textContent = currentType;
+
+    const origEl = document.getElementById('prev-original');
+    if (orig && Number(orig) > Number(price)) {
+      origEl.innerHTML = `<s style="color:var(--text-muted)">${Number(orig).toLocaleString('ar-EG')} ج</s> <span style="color:var(--accent-3);font-size:11px;margin-right:4px">وفّر ${Math.round((1-price/orig)*100)}%</span>`;
+    } else {
+      origEl.innerHTML = '';
+    }
+  }
+
+  // ===== SAVE PRODUCT =====
+  function saveProduct() {
+    const name = document.getElementById('prod-name').value.trim();
+    const price = document.getElementById('prod-price').value;
+    const phone = document.getElementById('prod-instapay').value.trim();
+
+    if (!name) { showToast('⚠️ أدخل اسم المنتج أولاً'); return; }
+    if (!price) { showToast('⚠️ أدخل سعر المنتج'); return; }
+    if (!phone) { showToast('⚠️ أدخل رقم InstaPay'); return; }
+
+    const product = {
+      id: Date.now(),
+      name,
+      desc: document.getElementById('prod-desc').value,
+      price: Number(price),
+      original: Number(document.getElementById('prod-original').value) || 0,
+      emoji: currentEmoji,
+      type: currentType,
+      phone,
+      image: currentImageDataUrl || null,
+    };
+
+    products.push(product);
+    localStorage.setItem('digi_products', JSON.stringify(products));
+    showToast('✅ تم حفظ المنتج بنجاح!');
+
+    // Clear form
+    ['prod-name','prod-desc','prod-price','prod-original','prod-instapay'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    clearImagePreview();
+    updatePreview();
+  }
+
+  // ===== RENDER PRODUCTS =====
+  function renderProducts() {
+    const grid = document.getElementById('products-grid');
+
+    if (products.length === 0) {
+      grid.innerHTML = `<div class="empty-state" id="empty-state" style="grid-column:1/-1"><div class="emoji">📦</div><h3>لا توجد منتجات بعد</h3><p>ابدأ بإضافة منتجك الأول من تبويب "بناء المنتج"</p></div>`;
+      document.getElementById('stat-count').textContent = '0';
+      document.getElementById('stat-avg').textContent = '0';
+      document.getElementById('stat-max').textContent = '0';
+      return;
+    }
+
+    const prices = products.map(p => p.price);
+    document.getElementById('stat-count').textContent = products.length;
+    document.getElementById('stat-avg').textContent = Math.round(prices.reduce((a,b)=>a+b,0)/prices.length).toLocaleString('ar-EG');
+    document.getElementById('stat-max').textContent = Math.max(...prices).toLocaleString('ar-EG');
+
+    const cards = products.map(p => `
+      <div class="product-card">
+        <div class="card-actions">
+          <button class="card-action-btn edit" onclick="openEditModal(${p.id})" title="تعديل">✏️</button>
+          <button class="card-action-btn delete" onclick="openConfirmDelete(${p.id})" title="حذف">🗑️</button>
+        </div>
+        <div class="product-card-thumb" style="${p.image ? 'padding:0;overflow:hidden;' : ''}">
+          ${p.image
+            ? `<img src="${p.image}" style="width:100%;height:100%;object-fit:cover;display:block;" alt="${p.name}">`
+            : p.emoji}
+        </div>
+        <div class="product-card-body">
+          <div class="product-card-type">${p.type}</div>
+          <div class="product-card-name">${p.name}</div>
+          <div class="product-card-desc">${p.desc || 'لا يوجد وصف'}</div>
+          <div class="product-card-footer">
+            <div class="product-card-price">${p.price.toLocaleString('ar-EG')} ج</div>
+            <button class="btn-pay-now" onclick="openPayment(${p.id})">دفع ➔</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    grid.innerHTML = cards;
+  }
+
+  // ===== OPEN PAYMENT FROM PRODUCT =====
+  function openPayment(id) {
+    const p = products.find(x => x.id === id);
+    if (!p) return;
+    document.getElementById('pay-phone').value = p.phone;
+    document.getElementById('pay-amount').value = p.price;
+    document.getElementById('pay-name').value = p.name;
+    document.getElementById('pay-note').value = `شراء: ${p.name}`;
+    updatePayment();
+    switchTab('payment');
+  }
+
+  // ===== PAYMENT GENERATOR =====
+  function updatePayment() {
+    const phone = document.getElementById('pay-phone').value.trim();
+    const amount = document.getElementById('pay-amount').value;
+    const name = document.getElementById('pay-name').value.trim();
+    const note = document.getElementById('pay-note').value.trim();
+
+    document.getElementById('pay-display-amount').textContent = amount ? Number(amount).toLocaleString('ar-EG') : '0';
+    document.getElementById('pay-display-name').textContent = name || '—';
+    document.getElementById('pay-display-note').textContent = note || 'لا توجد ملاحظة';
+
+    if (phone && amount) {
+      const link = generateInstapayLink(phone, amount, name);
+      document.getElementById('pay-display-link').textContent = link;
+    } else {
+      document.getElementById('pay-display-link').textContent = 'أدخل البيانات لتوليد الرابط...';
+    }
+  }
+
+  function generateInstapayLink(phone, amount, name) {
+    const cleanPhone = phone.replace(/\D/g,'');
+    const encName = encodeURIComponent(name || 'دفع');
+    return `https://ipn.eg/S/${cleanPhone}/instapay/${amount}?purpose=${encName}`;
+  }
+
+  function copyLink() {
+    const link = document.getElementById('pay-display-link').textContent;
+    if (!link || link.includes('أدخل')) { showToast('⚠️ أكمل البيانات أولاً'); return; }
+    navigator.clipboard.writeText(link).then(() => {
+      const btn = document.getElementById('copy-btn');
+      btn.classList.add('copied');
+      btn.textContent = '✅ تم النسخ!';
+      showToast('✅ تم نسخ الرابط!');
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.innerHTML = '📋 نسخ رابط الدفع';
+      }, 2000);
+    });
+  }
+
+  function sendWhatsapp() {
+    const link = document.getElementById('pay-display-link').textContent;
+    const waNumber = document.getElementById('pay-whatsapp').value.trim().replace(/\D/g,'');
+    const name = document.getElementById('pay-name').value.trim();
+    const amount = document.getElementById('pay-amount').value;
+    const note = document.getElementById('pay-note').value.trim();
+
+    if (!link || link.includes('أدخل')) { showToast('⚠️ أكمل بيانات الدفع أولاً'); return; }
+
+    const msg = `مرحباً 👋\n\nرابط الدفع الخاص بـ: *${name}*\n💰 المبلغ: *${Number(amount).toLocaleString('ar-EG')} جنيه*\n\n${note ? `📝 ${note}\n\n` : ''}🔗 رابط InstaPay:\n${link}\n\n_شكراً لك!_ ❤️`;
+    const encoded = encodeURIComponent(msg);
+    const url = waNumber ? `https://wa.me/2${waNumber}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+    window.open(url, '_blank');
+  }
+
+  function goToPayment() {
+    const phone = document.getElementById('prod-instapay').value.trim();
+    const price = document.getElementById('prod-price').value;
+    const name = document.getElementById('prod-name').value.trim();
+    if (phone) document.getElementById('pay-phone').value = phone;
+    if (price) document.getElementById('pay-amount').value = price;
+    if (name) document.getElementById('pay-name').value = name;
+    updatePayment();
+    switchTab('payment');
+  }
+
+  // ===== EDIT MODAL =====
+  let editingId = null;
+  let modalImageDataUrl = null;
+  let modalEmoji = '📘';
+  let modalType = 'كورس';
+  let pendingDeleteId = null;
+
+  function openEditModal(id) {
+    const p = products.find(x => x.id === id);
+    if (!p) return;
+    editingId = id;
+    modalEmoji = p.emoji;
+    modalType = p.type;
+    modalImageDataUrl = p.image || null;
+
+    document.getElementById('edit-name').value = p.name;
+    document.getElementById('edit-desc').value = p.desc || '';
+    document.getElementById('edit-price').value = p.price;
+    document.getElementById('edit-original').value = p.original || '';
+    document.getElementById('edit-phone').value = p.phone;
+    document.getElementById('modal-img-url').value = '';
+    document.getElementById('modal-img-url-wrap').classList.remove('visible');
+
+    // Type buttons
+    document.querySelectorAll('#modal-type-icons .type-icon-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.textContent.trim().startsWith(p.emoji));
+    });
+
+    // Image in modal
+    if (p.image) {
+      setModalImagePreview(p.image);
+    } else {
+      clearModalImagePreview();
+    }
+
+    document.getElementById('edit-modal-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeEditModal(e) {
+    if (e && e.target !== document.getElementById('edit-modal-overlay')) return;
+    document.getElementById('edit-modal-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+    editingId = null;
+  }
+
+  function setModalType(btn, emoji, type) {
+    document.querySelectorAll('#modal-type-icons .type-icon-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    modalEmoji = emoji;
+    modalType = type;
+  }
+
+  function saveEdit() {
+    const name = document.getElementById('edit-name').value.trim();
+    const price = document.getElementById('edit-price').value;
+    const phone = document.getElementById('edit-phone').value.trim();
+
+    if (!name) { showToast('⚠️ أدخل اسم المنتج'); return; }
+    if (!price) { showToast('⚠️ أدخل السعر'); return; }
+    if (!phone) { showToast('⚠️ أدخل رقم InstaPay'); return; }
+
+    const idx = products.findIndex(x => x.id === editingId);
+    if (idx === -1) return;
+
+    products[idx] = {
+      ...products[idx],
+      name,
+      desc: document.getElementById('edit-desc').value,
+      price: Number(price),
+      original: Number(document.getElementById('edit-original').value) || 0,
+      emoji: modalEmoji,
+      type: modalType,
+      phone,
+      image: modalImageDataUrl,
+    };
+
+    localStorage.setItem('digi_products', JSON.stringify(products));
+    document.getElementById('edit-modal-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+    editingId = null;
+    renderProducts();
+    showToast('✅ تم حفظ التعديلات!');
+  }
+
+  // Modal image handlers
+  function setModalImagePreview(src) {
+    modalImageDataUrl = src;
+    const thumb = document.getElementById('modal-img-thumb');
+    thumb.src = src; thumb.style.display = 'block';
+    document.getElementById('modal-img-placeholder').style.display = 'none';
+    document.getElementById('modal-img-area').classList.add('has-image');
+    document.getElementById('modal-remove-btn').style.display = 'flex';
+  }
+
+  function clearModalImagePreview() {
+    modalImageDataUrl = null;
+    document.getElementById('modal-img-thumb').style.display = 'none';
+    document.getElementById('modal-img-placeholder').style.display = 'block';
+    document.getElementById('modal-img-area').classList.remove('has-image');
+    document.getElementById('modal-img-file').value = '';
+    document.getElementById('modal-remove-btn').style.display = 'none';
+  }
+
+  function removeModalImage(e) {
+    e.preventDefault(); e.stopPropagation();
+    clearModalImagePreview();
+    document.getElementById('modal-img-url').value = '';
+    showToast('🗑️ تم حذف الصورة');
+  }
+
+  function handleDragOver2(e) { e.preventDefault(); document.getElementById('modal-img-area').classList.add('dragover'); }
+  function handleDragLeave2(e) { document.getElementById('modal-img-area').classList.remove('dragover'); }
+  function handleDrop2(e) {
+    e.preventDefault(); document.getElementById('modal-img-area').classList.remove('dragover');
+    const file = e.dataTransfer.files[0];
+    if (file && file.type.startsWith('image/')) loadModalImageFile(file);
+  }
+  function handleModalFileInput(e) { const f = e.target.files[0]; if (f) loadModalImageFile(f); }
+  function loadModalImageFile(file) {
+    if (file.size > 5 * 1024 * 1024) { showToast('⚠️ الصورة أكبر من 5MB'); return; }
+    const reader = new FileReader();
+    reader.onload = (e) => setModalImagePreview(e.target.result);
+    reader.readAsDataURL(file);
+  }
+  function handleModalUrlInput() {
+    const url = document.getElementById('modal-img-url').value.trim();
+    if (url) setModalImagePreview(url); else clearModalImagePreview();
+  }
+  function toggleModalUrlInput() {
+    document.getElementById('modal-img-url-wrap').classList.toggle('visible');
+  }
+
+  // ===== CONFIRM DELETE =====
+  function openConfirmDelete(id) {
+    pendingDeleteId = id;
+    document.getElementById('confirm-overlay').classList.add('open');
+  }
+
+  function closeConfirm(e) {
+    if (e && e.target !== document.getElementById('confirm-overlay')) return;
+    document.getElementById('confirm-overlay').classList.remove('open');
+    pendingDeleteId = null;
+  }
+
+  function confirmDelete() {
+    if (!pendingDeleteId) return;
+    products = products.filter(p => p.id !== pendingDeleteId);
+    localStorage.setItem('digi_products', JSON.stringify(products));
+    document.getElementById('confirm-overlay').classList.remove('open');
+    pendingDeleteId = null;
+    renderProducts();
+    showToast('🗑️ تم حذف المنتج');
+  }
+
+  // ===== TOAST =====
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  // Init
+  updatePreview();
+  updatePayment();
+</script>
+
+</body>
+</html>
